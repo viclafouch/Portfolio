@@ -16,7 +16,7 @@
   "scripts": {
     "dev": "next",
     "build": "next build",
-    "prebuild": "npm run lint",
+    "prebuild": "pnpm lint",
     "export": "next export",
     "postbuild": "next-sitemap",
     "start": "next start",
@@ -46,7 +46,6 @@
     "oxfmt": "^0.47.0",
     "oxlint": "^1.62.0",
     "postcss": "^8.5.6",
-    "robots-generator": "^2.3.6",
     "typescript": "^5.9.3"
   },
   "browserslist": [
@@ -54,5 +53,15 @@
     "not ie 11",
     "not dead",
     "not op_mini all"
-  ]
+  ],
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": "26.x"
+  }
 }

@@ -1,0 +1,13 @@
+trustPolicy: no-downgrade
+trustPolicyExcludePrune: true
+
+strictPeerDependencies: true
+
+allowBuilds:
+  sharp: true
+
+publicHoistPattern:
+  - styled-jsx
+
+minimumReleaseAgeExclude:
+  - '@viclafouch/*'
