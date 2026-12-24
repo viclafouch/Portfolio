@@ -1,15 +1,12 @@
+strictPeerDependencies: true
+
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
+
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExcludePrune: true
-
-strictPeerDependencies: true
+minimumReleaseAgeExclude:
+  - '@viclafouch/*'
 
 allowBuilds:
   sharp: true
-
-publicHoistPattern:
-  - styled-jsx
-
-minimumReleaseAgeExclude:
-  - '@viclafouch/*'
