@@ -1,5 +1,7 @@
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExcludePrune: true
 
 strictPeerDependencies: true
 
