@@ -27,3 +27,4 @@ yarn-error.log*
 .vercel
 # Editor settings stay local
 .vscode
+.fallow/

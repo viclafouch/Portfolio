@@ -79,16 +79,6 @@
   }
 
   @media only screen and (min-width: 600px) {
-    .skill__article__footer__list {
-      text-align: left;
-    }
     grid-template-columns: repeat(auto-fill, minmax(150px, 220px));
-  }
-
-  &.frameworks__list,
-  &.technos__list {
-    .skill__article__header__note {
-      text-align: center;
-    }
   }
 }
