@@ -144,6 +144,31 @@ const SkillTitle = ({ title }: SkillTitleProps) => {
   )
 }
 
+type SkillSummaryProps = {
+  img: string
+  title: string
+  note: string
+}
+
+const SkillSummary = ({ img, title, note }: SkillSummaryProps) => {
+  return (
+    <>
+      <Image
+        className={styles.skills__img}
+        src={img}
+        alt={title}
+        title={title}
+        width={40}
+        height={40}
+      />
+      <h3 className={styles.skill__item__header__title}>{title}</h3>
+      <span className={clsx(styles.skill__item__header__note, 'note')}>
+        {note}
+      </span>
+    </>
+  )
+}
+
 export const metadata: Metadata = {
   title: 'Skills of Victor de la Fouchardiere',
   description:
@@ -159,29 +184,17 @@ const Skills = async () => {
       <Title title="Skills" subtitle="What I can do" />
       <div className={styles.skills__languages}>
         <SkillTitle title="Languages" />
-        <ul className={clsx(styles.languages__list, styles.skills__list)}>
+        <ul className={styles.skills__list}>
           {languages.map((language) => {
             return (
               <li key={language.title}>
                 <article className={styles.skill__item}>
                   <header className={styles.skill__item__header}>
-                    <Image
-                      className={styles.skills__img}
-                      src={language.img}
-                      alt={language.title}
+                    <SkillSummary
+                      img={language.img}
                       title={language.title}
-                      width={40}
-                      height={40}
+                      note={`${differenceInYears(today, language.startedAt)} years of experience`}
                     />
-                    <h3 className={styles.skill__item__header__title}>
-                      {language.title}
-                    </h3>
-                    <span
-                      className={clsx(styles.skill__item__header__note, 'note')}
-                    >
-                      {differenceInYears(today, language.startedAt)} years of
-                      experience
-                    </span>
                   </header>
                   <footer className={styles.skill__item__footer}>
                     <ul className={styles.skill__item__footer__list}>
@@ -198,32 +211,17 @@ const Skills = async () => {
       </div>
       <div className={styles.skills__frameworks}>
         <SkillTitle title="Frontend Frameworks" />
-        <ul className={clsx(styles.frameworks__list, styles.skills__list)}>
+        <ul className={styles.skills__list}>
           {frameworks.map((framework) => {
             return (
               <li key={framework.title}>
                 <div className={styles.skill__item}>
                   <div className={styles.skill__item__header}>
-                    <Image
-                      className={styles.skills__img}
-                      src={framework.img}
-                      alt={framework.title}
+                    <SkillSummary
+                      img={framework.img}
                       title={framework.title}
-                      width={40}
-                      height={40}
+                      note={`${formatExperience({ startedAt: framework.startedAt, endedAt: framework.endedAt ?? today })} of experience`}
                     />
-                    <h3 className={styles.skill__item__header__title}>
-                      {framework.title}
-                    </h3>
-                    <span
-                      className={clsx(styles.skill__item__header__note, 'note')}
-                    >
-                      {formatExperience({
-                        startedAt: framework.startedAt,
-                        endedAt: framework.endedAt ?? today
-                      })}{' '}
-                      of experience
-                    </span>
                   </div>
                 </div>
               </li>
@@ -233,28 +231,17 @@ const Skills = async () => {
       </div>
       <div className={styles.skills__technos}>
         <SkillTitle title="Technologies" />
-        <ul className={clsx(styles.technos__list, styles.skills__list)}>
+        <ul className={styles.skills__list}>
           {technos.map((techno) => {
             return (
               <li key={techno.title}>
                 <div className={styles.skill__item}>
                   <div className={styles.skill__item__header}>
-                    <Image
-                      className={styles.skills__img}
-                      src={techno.img}
-                      alt={techno.title}
+                    <SkillSummary
+                      img={techno.img}
                       title={techno.title}
-                      width={40}
-                      height={40}
+                      note={techno.type}
                     />
-                    <h3 className={styles.skill__item__header__title}>
-                      {techno.title}
-                    </h3>
-                    <span
-                      className={clsx(styles.skill__item__header__note, 'note')}
-                    >
-                      {techno.type}
-                    </span>
                   </div>
                 </div>
               </li>
