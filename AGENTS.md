@@ -4,20 +4,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Portfolio of Victor de la Fouchardiere, senior front-end developer. Static site built with Next.js 16 (Pages Router) and deployed on Vercel. Uses SCSS modules for styling, FontAwesome for icons, and Google Analytics for tracking.
+Portfolio of Victor de la Fouchardiere, senior front-end developer. Static site built with Next.js 16 (App Router, Cache Components) in TypeScript, and deployed on Vercel. Uses SCSS modules for styling, FontAwesome for icons, and Google Analytics for tracking.
+
+The source lives in `src/`: routes in `src/app`, each with its own SCSS module, and `~/` points at `src/`. Every page is prerendered. The blog reads dev.to through `src/utils/devto.ts`, and refreshes in the background once its copy is a second old.
+
+A new page goes into `PAGES` in `src/constants/site.ts`, which feeds the menu and the sitemap.
 
 The site is in **English** only. Hosted on **Vercel**.
 
 ## Commands
 
 ```bash
-pnpm build             # Production build (runs lint via prebuild)
+pnpm build             # Production build (runs lint via prebuild, then the type check)
 pnpm dev               # Start dev server
+pnpm typecheck         # Route types of Next.js, then tsrs (TypeScript in Rust)
 pnpm lint              # Lint with oxlint
 pnpm lint:fix          # Auto-fix lint issues + format with oxfmt
 pnpm format            # Format with oxfmt
 pnpm format:check      # Check formatting (CI)
 ```
+
+The `typescript` package stays because Next.js refuses to start without it. Nothing else runs it.
 
 **Never start the dev server (`pnpm dev`)** — this is always done by the user.
 

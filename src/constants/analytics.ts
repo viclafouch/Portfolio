@@ -1,0 +1,1 @@
+export const GA_TRACKING_ID = 'G-YC3QF9CJNN'

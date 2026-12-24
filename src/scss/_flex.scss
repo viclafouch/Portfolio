@@ -1,0 +1,16 @@
+.flex-me {
+  display: flex !important;
+
+  &.flex-align {
+    align-items: center;
+  }
+  &.flex-vertical {
+    flex-direction: column;
+  }
+  &.flex-justify-center {
+    justify-content: center;
+  }
+  &.flex-justify-between {
+    justify-content: space-between;
+  }
+}

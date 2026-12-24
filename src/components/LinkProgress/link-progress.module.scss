@@ -1,0 +1,23 @@
+@use '../../scss/global/theme';
+
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  width: 100%;
+  height: 2px;
+  background: theme.$salmon;
+  transform-origin: left;
+  // The delay hides the bar when the page is already there
+  animation: progress 10s cubic-bezier(0, 0.8, 0.2, 1) 100ms both;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.95);
+  }
+}
