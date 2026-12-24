@@ -9,4 +9,5 @@ minimumReleaseAgeExclude:
   - '@viclafouch/*'
 
 allowBuilds:
+  lefthook: true
   sharp: true
