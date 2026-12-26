@@ -25,7 +25,7 @@
     "lint:fix": "oxlint --fix && oxfmt",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "fallow": "fallow && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security"
+    "fallow": "fallow --skip-analyses health && fallow health --css --complexity && fallow dead-code --production --only-rules unused-file,unused-deps,misplaced-deps && fallow security"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
