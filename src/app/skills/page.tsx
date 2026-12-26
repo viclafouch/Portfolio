@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { clsx } from 'clsx'
-import { differenceInMonths, differenceInYears } from 'date-fns'
 import { Title } from '~/components/Title/title'
 import { getToday } from '~/utils/today'
 import styles from './skills.module.scss'
@@ -14,25 +13,25 @@ const languages = [
   {
     img: `${languagesImgPath}/html-logo.png`,
     title: 'HTML',
-    startedAt: new Date('2015-02-01T00:00'),
+    startedAt: Temporal.PlainDate.from('2015-02-01'),
     items: ['HTML5', 'Sémantique', 'SVG']
   },
   {
     img: `${languagesImgPath}/css-logo.png`,
     title: 'CSS',
-    startedAt: new Date('2015-02-01T00:00'),
+    startedAt: Temporal.PlainDate.from('2015-02-01'),
     items: ['CSS3', 'Grid', 'SASS']
   },
   {
     img: `${languagesImgPath}/js-logo.png`,
     title: 'JS',
-    startedAt: new Date('2015-02-01T00:00'),
+    startedAt: Temporal.PlainDate.from('2015-02-01'),
     items: ['ES15', 'JSX', 'Node']
   },
   {
     img: `${languagesImgPath}/ts-logo.png`,
     title: 'TS',
-    startedAt: new Date('2019-02-01T00:00'),
+    startedAt: Temporal.PlainDate.from('2019-02-01'),
     items: ['ES15', 'TSX', 'Strict']
   }
 ]
@@ -41,34 +40,34 @@ const frameworks = [
   {
     img: `${frameworksImgPath}/vuejs-logo.png`,
     title: 'Vue',
-    startedAt: new Date('2017-08-01T00:00'),
-    endedAt: new Date('2020-09-01T00:00')
+    startedAt: Temporal.PlainDate.from('2017-08-01'),
+    endedAt: Temporal.PlainDate.from('2020-09-01')
   },
   {
     img: `${frameworksImgPath}/react-logo.png`,
     title: 'React',
-    startedAt: new Date('2016-02-01T00:00')
+    startedAt: Temporal.PlainDate.from('2016-02-01')
   },
   {
     img: `${frameworksImgPath}/angular-logo.png`,
     title: 'Angular 5',
-    startedAt: new Date('2017-11-01T00:00'),
-    endedAt: new Date('2018-04-01T00:00')
+    startedAt: Temporal.PlainDate.from('2017-11-01'),
+    endedAt: Temporal.PlainDate.from('2018-04-01')
   },
   {
     img: `${frameworksImgPath}/nextjs-logo.svg`,
     title: 'Next.js',
-    startedAt: new Date('2018-11-01T00:00')
+    startedAt: Temporal.PlainDate.from('2018-11-01')
   },
   {
     img: `${frameworksImgPath}/remix.svg`,
     title: 'Remix',
-    startedAt: new Date('2024-03-01T00:00')
+    startedAt: Temporal.PlainDate.from('2024-03-01')
   },
   {
     img: `${frameworksImgPath}/tanstack.png`,
     title: 'Tanstack start',
-    startedAt: new Date('2024-03-01T00:00')
+    startedAt: Temporal.PlainDate.from('2024-03-01')
   }
 ]
 
@@ -116,18 +115,16 @@ const technos = [
 ]
 
 type FormatExperienceParams = {
-  startedAt: Date
-  endedAt: Date
+  startedAt: Temporal.PlainDate
+  endedAt: Temporal.PlainDate
 }
 
 const formatExperience = ({ startedAt, endedAt }: FormatExperienceParams) => {
-  const years = differenceInYears(endedAt, startedAt)
+  const { years, months } = startedAt.until(endedAt, { largestUnit: 'years' })
 
   if (years > 0) {
     return years > 1 ? `${years} years` : `${years} year`
   }
-
-  const months = differenceInMonths(endedAt, startedAt)
 
   return months > 1 ? `${months} months` : `${months} month`
 }
@@ -177,7 +174,7 @@ export const metadata: Metadata = {
 }
 
 const Skills = async () => {
-  const today = await getToday()
+  const today = Temporal.PlainDate.from(await getToday())
 
   return (
     <div className={styles.skills__page}>
@@ -193,7 +190,7 @@ const Skills = async () => {
                     <SkillSummary
                       img={language.img}
                       title={language.title}
-                      note={`${differenceInYears(today, language.startedAt)} years of experience`}
+                      note={`${formatExperience({ startedAt: language.startedAt, endedAt: today })} of experience`}
                     />
                   </header>
                   <footer className={styles.skill__item__footer}>

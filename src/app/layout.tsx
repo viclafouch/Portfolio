@@ -51,6 +51,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: '#f6f6f6' }
 
+export const ensureStatic = 'navigation'
+
 type RootLayoutProps = LayoutProps<'/'>
 
 const RootLayout = ({ children }: RootLayoutProps) => {
