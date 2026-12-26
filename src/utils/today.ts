@@ -6,5 +6,5 @@ export const getToday = async () => {
   'use cache'
   cacheLife({ revalidate: ONE_DAY_IN_SECONDS })
 
-  return new Date()
+  return Temporal.Now.plainDateISO('UTC').toString()
 }

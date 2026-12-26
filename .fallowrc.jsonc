@@ -1,6 +1,10 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
   "extends": "npm:@viclafouch/fallow-config",
+  "ignoreExports": [
+    // Next.js reads it by name, and Fallow does not know it yet.
+    { "file": "src/app/layout.tsx", "exports": ["ensureStatic"] }
+  ],
   // The `deploy` script runs the CLI installed on the machine.
   "ignoreBinaries": ["vercel"]
 }

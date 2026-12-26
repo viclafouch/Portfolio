@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { cacheLife } from 'next/cache'
 import Image from 'next/image'
-import { format, formatDistance } from 'date-fns'
 import { Title } from '~/components/Title/title'
 import { ARTICLES_LIFETIME, getArticles } from '~/utils/devto'
 import styles from './blog.module.scss'
@@ -16,18 +15,40 @@ export const generateMetadata = async (): Promise<Metadata> => {
   }
 }
 
+const relativeTime = new Intl.RelativeTimeFormat('en-GB')
+
+const formatAge = (publishedAt: Temporal.PlainDate) => {
+  const { years, months, days } = publishedAt.until(
+    Temporal.Now.plainDateISO('UTC'),
+    { largestUnit: 'years' }
+  )
+
+  if (years > 0) {
+    return relativeTime.format(-years, 'year')
+  }
+
+  if (months > 0) {
+    return relativeTime.format(-months, 'month')
+  }
+
+  return days > 0 ? relativeTime.format(-days, 'day') : 'today'
+}
+
 const Blog = async () => {
   'use cache'
   cacheLife(ARTICLES_LIFETIME)
 
   const posts = await getArticles()
-  const now = new Date()
 
   return (
     <div className={styles.blog__page}>
       <Title title="Blog" subtitle="What I write" />
       <div className={styles.blog__list}>
         {posts.map((post) => {
+          const publishedAt = Temporal.Instant.from(post.published_timestamp)
+            .toZonedDateTimeISO('UTC')
+            .toPlainDate()
+
           return (
             <article
               key={post.id}
@@ -97,18 +118,13 @@ const Blog = async () => {
                           rel="noreferrer"
                         >
                           <time>
-                            {format(
-                              new Date(post.published_timestamp),
-                              'd LLL yyy'
-                            )}
+                            {publishedAt.toLocaleString('en-GB', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric'
+                            })}
                           </time>{' '}
-                          (
-                          {formatDistance(
-                            new Date(post.published_timestamp),
-                            now,
-                            { addSuffix: true }
-                          )}
-                          )
+                          ({formatAge(publishedAt)})
                         </a>
                       </div>
                     </div>

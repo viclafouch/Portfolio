@@ -2,8 +2,6 @@
 
 $screen-sm-min: 576px;
 $screen-md-min: 768px;
-$screen-lg-min: 992px;
-$screen-xl-min: 1200px;
 
 $p-bg-color: #f6f6f6;
 $s-bg-color: #ffffff;
@@ -12,7 +10,6 @@ $salmon: color.scale(#cc181e, $lightness: -5%, $space: oklch);
 
 $nav-height: 70px;
 $header-height: 50px;
-$rem-baseline: 14px;
 
 @mixin truncate($truncation-boundary) {
   max-width: $truncation-boundary;
@@ -28,8 +25,6 @@ $rem-baseline: 14px;
 }
 
 // Small devices
-
-// Small devices
 @mixin sm {
   @media (min-width: #{$screen-sm-min}) {
     @content;
@@ -39,20 +34,6 @@ $rem-baseline: 14px;
 // Medium devices
 @mixin md {
   @media (min-width: #{$screen-md-min}) {
-    @content;
-  }
-}
-
-// Large devices
-@mixin lg {
-  @media (min-width: #{$screen-lg-min}) {
-    @content;
-  }
-}
-
-// Extra large devices
-@mixin xl {
-  @media (min-width: #{$screen-xl-min}) {
     @content;
   }
 }

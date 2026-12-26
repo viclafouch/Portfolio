@@ -15,7 +15,7 @@ The site is in **English** only. Hosted on **Vercel**.
 ## Commands
 
 ```bash
-pnpm build             # Production build (runs lint via prebuild, then the type check)
+pnpm build             # Production build (runs the type check first)
 pnpm dev               # Start dev server
 pnpm typecheck         # Route types of Next.js, then tsrs (TypeScript in Rust)
 pnpm lint              # Lint with oxlint

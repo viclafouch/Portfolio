@@ -1,6 +1,7 @@
 {
   "name": "portfolio",
   "version": "2.1.2",
+  "private": true,
   "description": "Portfolio of Victor de la Fouchardiere",
   "homepage": "https://www.victor-de-la-fouchardiere.fr",
   "bugs": {
@@ -16,7 +17,6 @@
   "scripts": {
     "dev": "next",
     "build": "pnpm run typecheck && next build",
-    "prebuild": "pnpm lint",
     "start": "next start",
     "check": "pnpm run --no-bail \"/^(typecheck|lint|format:check|fallow)$/\"",
     "deploy": "vercel --prod",
@@ -34,11 +34,10 @@
     "@fortawesome/react-fontawesome": "^0.2.2",
     "@next/third-parties": "^16.5.3",
     "clsx": "^2.1.1",
-    "date-fns": "^4.1.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sass": "^1.96.0",
+    "sass": "^1.109.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -47,7 +46,7 @@
     "@types/react-dom": "^19.3.0",
     "@viclafouch/fallow-config": "^1.1.0",
     "@viclafouch/oxc-config": "^5.0.0",
-    "@viclafouch/tsconfig": "^1.0.0",
+    "@viclafouch/tsconfig": "^1.1.0",
     "fallow": "~4.0.1",
     "lefthook": "^2.3.3",
     "oxfmt": "~0.84.0",
@@ -55,16 +54,10 @@
     "tsrs": "^7.1.0",
     "typescript": "^5.9.3"
   },
-  "browserslist": [
-    ">0.3%",
-    "not ie 11",
-    "not dead",
-    "not op_mini all"
-  ],
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.30.1",
+      "version": "12.31.0",
       "onFail": "download"
     }
   },
