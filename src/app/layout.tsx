@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from 'next'
 import { ABeeZee, Karma } from 'next/font/google'
 import { clsx } from 'clsx'
-import { GoogleAnalytics } from '@next/third-parties/google'
-import { IS_PRODUCTION } from '~/env'
+import { Analytics } from '@vercel/analytics/next'
 import { AwayTitle } from '~/components/AwayTitle/away-title'
 import { Footer } from '~/components/Footer/footer'
 import { Header } from '~/components/Header/header'
 import { Heading } from '~/components/Heading/heading'
 import { Nav } from '~/components/Nav/nav'
 import { ScrollUnderNav } from '~/components/ScrollUnderNav/scroll-under-nav'
-import { GA_TRACKING_ID } from '~/constants/analytics'
 import { SITE_URL } from '~/constants/site'
 import '@fortawesome/fontawesome-svg-core/styles.css'
 import '~/scss/reset.css'
@@ -68,8 +66,8 @@ const RootLayout = ({ children }: RootLayoutProps) => {
         <Footer />
         <ScrollUnderNav />
         <AwayTitle />
+        <Analytics />
       </body>
-      {IS_PRODUCTION ? <GoogleAnalytics gaId={GA_TRACKING_ID} /> : null}
     </html>
   )
 }

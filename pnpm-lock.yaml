@@ -197,9 +197,9 @@ importers:
       '@fortawesome/react-fontawesome':
         specifier: ^0.2.6
         version: 0.2.6(@fortawesome/fontawesome-svg-core@6.7.2)(react@19.3.1)
-      '@next/third-parties':
-        specifier: ^16.5.3
-        version: 16.5.3(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react@19.3.1)
+      '@vercel/analytics':
+        specifier: ^2.0.1
+        version: 2.0.1(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -229,14 +229,14 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
       '@viclafouch/fallow-config':
-        specifier: ^1.1.0
-        version: 1.1.0(fallow@4.0.1)
+        specifier: ^1.2.0
+        version: 1.2.0(fallow@4.0.1)
       '@viclafouch/oxc-config':
-        specifier: ^5.0.0
-        version: 5.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
+        specifier: ^6.0.0
+        version: 6.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)
       '@viclafouch/tsconfig':
-        specifier: ^1.1.0
-        version: 1.1.0(@types/node@26.6.12)
+        specifier: ^2.0.0
+        version: 2.0.0(@types/node@26.6.12)
       fallow:
         specifier: ~4.0.1
         version: 4.0.1
@@ -611,12 +611,6 @@ packages:
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
-
-  '@next/third-parties@16.5.3':
-    resolution: {integrity: sha512-GeTvc33CiYar2VOgrwI90nYYIXvJUbv0PGwLP2FThDqQ9lFX6GB1b64XrSjpYEp/1w9YSfGtJrGn7dHNsQn7MA==}
-    peerDependencies:
-      next: ^13.0.0 || ^14.0.0 || ^15.0.0 || ^16.0.0
-      react: ^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0
 
   '@oxc-parser/binding-android-arm-eabi@0.148.0':
     resolution: {integrity: sha512-pHASv9g5pASxb7akHERZNSkrEqPhFaUix98o7d9hbTpolnnFWl7UiRrcMhCsV1+iVO4/cJwKsbKRJTFNs2tdBQ==}
@@ -1149,19 +1143,48 @@ packages:
     resolution: {integrity: sha512-NHEz9nEsuZ/r0TdZsix3DesI3E6RYtkg/AjvomHxMQxh0/UCmLf9Ie2SJ08gxosqbygj/GHlMl//cnaIjxb8aA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@viclafouch/fallow-config@1.1.0':
-    resolution: {integrity: sha512-dsUEzpKqhToTizEzXfxppp09gCIXICA5b7PPuxoleaH3cxgm874itDqjxNGzSpYAbKGcugkSMm8xNcI3u1ca1w==}
+  '@vercel/analytics@2.0.1':
+    resolution: {integrity: sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==}
+    peerDependencies:
+      '@remix-run/react': ^2
+      '@sveltejs/kit': ^1 || ^2
+      next: '>= 13'
+      nuxt: '>= 3'
+      react: ^18 || ^19 || ^19.0.0-rc
+      svelte: '>= 4'
+      vue: ^3
+      vue-router: ^4
+    peerDependenciesMeta:
+      '@remix-run/react':
+        optional: true
+      '@sveltejs/kit':
+        optional: true
+      next:
+        optional: true
+      nuxt:
+        optional: true
+      react:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
+      vue-router:
+        optional: true
+
+  '@viclafouch/fallow-config@1.2.0':
+    resolution: {integrity: sha512-yEQEiOE12MJvdvCjJza3V8eWn1Xl8lYn8X6lh04JsUROwevSgATJuuko6c9NBN3tqF8sjtCX/EyuBtoR19GALw==}
     engines: {node: '>=26'}
     peerDependencies:
       fallow: '>= 4.0.1'
 
-  '@viclafouch/oxc-config@5.0.0':
-    resolution: {integrity: sha512-F/D+kKIiWXHhhao0sxExjv0dGAV0pDUjz0X9wvN7kYjbtEvxk99yIStj35peTZnc3An/KD2zEWEsY3DQ7mJ6qg==}
+  '@viclafouch/oxc-config@6.0.0':
+    resolution: {integrity: sha512-x0Ezo4yqgcKtV/O9+icb6TzG6WWw+I/30JLI+wO7mj1NnHJprmKoLiR2teO5DjAqE2BXDRbC8djOWwPZ8kmbMw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@inlang/paraglide-js': '>= 2.29'
       '@tanstack/eslint-plugin-query': '>= 5'
-      '@tanstack/eslint-plugin-router': '>= 1.162'
+      '@tanstack/eslint-plugin-router': '>= 1.163'
       eslint-plugin-playwright: '>= 2'
       eslint-plugin-react-native: '>= 5'
       eslint-plugin-storybook: '>= 11.1'
@@ -1190,8 +1213,8 @@ packages:
       oxfmt:
         optional: true
 
-  '@viclafouch/tsconfig@1.1.0':
-    resolution: {integrity: sha512-n3oo4BHtqU2Fu/3UOe/oQurWco+iosfRW2zf9HWpEAEroqUsOKpGrNrzgXBl3FfmqOw8njPHc+2l6a2NKPjniw==}
+  '@viclafouch/tsconfig@2.0.0':
+    resolution: {integrity: sha512-fFiBMZ38hW3GPaKxqwjfVJxNs7dagkpzTBQYkuZ89tN7Qn5hCo/Dqlot6ZAVO/aLXN0poE2+h2iNorg5v/ZF2w==}
     engines: {node: '>=26'}
     peerDependencies:
       '@types/node': '>= 26'
@@ -1553,9 +1576,6 @@ packages:
       babel-plugin-macros:
         optional: true
 
-  third-party-capital@1.0.20:
-    resolution: {integrity: sha512-oB7yIimd8SuGptespDAZnNkzIz+NWaJCu2RMsbs4Wmp9zSDUM8Nhi3s2OOcqYuv3mN4hitXc8DVx+LyUmbUDiA==}
-
   tinypool@2.2.0:
     resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
     engines: {node: ^20.0.0 || >=22.0.0}
@@ -1813,12 +1833,6 @@ snapshots:
 
   '@next/swc-win32-x64-msvc@16.5.3':
     optional: true
-
-  '@next/third-parties@16.5.3(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react@19.3.1)':
-    dependencies:
-      next: 16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0)
-      react: 19.3.1
-      third-party-capital: 1.0.20
 
   '@oxc-parser/binding-android-arm-eabi@0.148.0':
     optional: true
@@ -2096,11 +2110,16 @@ snapshots:
 
   '@typescript-eslint/types@8.77.0': {}
 
-  '@viclafouch/fallow-config@1.1.0(fallow@4.0.1)':
+  '@vercel/analytics@2.0.1(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(react@19.3.1)':
+    optionalDependencies:
+      next: 16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0)
+      react: 19.3.1
+
+  '@viclafouch/fallow-config@1.2.0(fallow@4.0.1)':
     dependencies:
       fallow: 4.0.1
 
-  '@viclafouch/oxc-config@5.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
+  '@viclafouch/oxc-config@6.0.0(oxfmt@0.84.0)(oxlint@1.99.0)(tsrs@7.1.0)':
     dependencies:
       '@oxlint/plugins': 1.99.0
       oxlint: 1.99.0
@@ -2109,7 +2128,7 @@ snapshots:
     optionalDependencies:
       oxfmt: 0.84.0
 
-  '@viclafouch/tsconfig@1.1.0(@types/node@26.6.12)':
+  '@viclafouch/tsconfig@2.0.0(@types/node@26.6.12)':
     optionalDependencies:
       '@types/node': 26.6.12
 
@@ -2480,8 +2499,6 @@ snapshots:
     dependencies:
       client-only: 0.0.1
       react: 19.3.1
-
-  third-party-capital@1.0.20: {}
 
   tinypool@2.2.0: {}
 

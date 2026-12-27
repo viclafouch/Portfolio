@@ -1,6 +1,7 @@
 {
   "extends": "@viclafouch/tsconfig/next.json",
   "compilerOptions": {
+    "lib": ["es2023", "dom", "esnext.temporal"],
     "types": ["node"],
     "paths": {
       "~/*": ["./src/*"]
