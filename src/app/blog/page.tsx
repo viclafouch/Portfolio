@@ -15,6 +15,8 @@ export const generateMetadata = async (): Promise<Metadata> => {
   }
 }
 
+const COVER_SIZES = '(min-width: 768px) 300px, (min-width: 576px) 50vw, 100vw'
+
 const relativeTime = new Intl.RelativeTimeFormat('en-GB')
 
 const formatAge = (publishedAt: Temporal.PlainDate) => {
@@ -66,14 +68,16 @@ const Blog = async () => {
                       height={30}
                       loading="lazy"
                     />
-                    <div
-                      className={styles.blog__article__cover}
-                      style={
-                        post.cover_image
-                          ? { backgroundImage: `url(${post.cover_image})` }
-                          : undefined
-                      }
-                    />
+                    <div className={styles.blog__article__cover}>
+                      {post.cover_image ? (
+                        <Image
+                          src={post.cover_image}
+                          alt=""
+                          fill
+                          sizes={COVER_SIZES}
+                        />
+                      ) : null}
+                    </div>
                   </a>
                 </div>
                 <div className={styles.blog__article__body}>
