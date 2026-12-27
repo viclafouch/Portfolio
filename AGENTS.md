@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Portfolio of Victor de la Fouchardiere, senior front-end developer. Static site built with Next.js 16 (App Router, Cache Components) in TypeScript, and deployed on Vercel. Uses SCSS modules for styling, FontAwesome for icons, and Google Analytics for tracking.
+Portfolio of Victor de la Fouchardiere, senior front-end developer. Static site built with Next.js 16 (App Router, Cache Components) in TypeScript, and deployed on Vercel. Uses SCSS modules for styling, FontAwesome for icons, and Vercel Web Analytics, which sets no cookie, to count the visits.
 
 The source lives in `src/`: routes in `src/app`, each with its own SCSS module, and `~/` points at `src/`. Every page is prerendered. The blog reads dev.to through `src/utils/devto.ts`, and refreshes in the background once its copy is a second old.
 
