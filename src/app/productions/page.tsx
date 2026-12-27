@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { clsx } from 'clsx'
 import { faLink } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { Title } from '~/components/Title/title'
@@ -156,14 +155,7 @@ const Productions = () => {
                   <h3 className={styles.production__article__footer__title}>
                     {production.title}
                   </h3>
-                  <span
-                    className={clsx(
-                      styles.production__article__footersubtitle,
-                      'note'
-                    )}
-                  >
-                    {production.type}
-                  </span>
+                  <span className="note">{production.type}</span>
                 </footer>
               </article>
             </li>

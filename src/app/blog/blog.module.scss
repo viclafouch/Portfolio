@@ -47,10 +47,14 @@
           width: 100%;
           height: auto;
           padding-bottom: 42%;
-          background-size: cover;
-          background-position: center center;
+          position: relative;
+          overflow: hidden;
           border-top-left-radius: 3px;
           border-top-right-radius: 3px;
+
+          img {
+            object-fit: cover;
+          }
         }
 
         &:hover .blog__article__cover {
